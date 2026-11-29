@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>For Moudyyy — Happy 1st Anniversary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-lavender: #e4dff0;
+    --bg-deep: #d5cde8;
+    --ink: #352c44;
+    --ink-soft: #5b4f6e;
+    --accent-rose: #9b2236;
+    --paper: #fcfaf7;
+    --lace-border: #e6dfd5;
+    --shadow: 0 18px 40px rgba(45, 32, 66, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: radial-gradient(circle at top center, #ede9f6 0%, var(--bg-lavender) 55%, var(--bg-deep) 100%);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* Side Floral Frame */
+  .floral-side {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 78px;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.92;
+  }
+  .floral-left { left: -8px; }
+  .floral-right { right: -8px; transform: scaleX(-1); }
+
+  @media (max-width: 480px) {
+    .floral-side { width: 52px; opacity: 0.85; }
+  }
+
+  /* Floating Hearts / Sparkles */
+  .petals {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    bottom: -20px;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 50% 0 50% 50%;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.75; }
+    100% { transform: translateY(-108vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ENVELOPE SCREEN */
+  #envelope-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, #efeaf8 0%, var(--bg-lavender) 65%, var(--bg-deep) 100%);
+    transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s;
+  }
+
+  #envelope-screen.opened {
+    opacity: 0;
+    transform: scale(1.06);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .envelope-wrapper {
+    position: relative;
+    width: min(340px, 86vw);
+    height: 225px;
+    cursor: pointer;
+    perspective: 1000px;
+    animation: gentleBob 3.2s ease-in-out infinite;
+  }
+
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+
+  .envelope-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #fdfbf7 0%, #f3ede4 100%);
+    border-radius: 10px;
+    box-shadow: 0 22px 45px rgba(45, 32, 66, 0.22), inset 0 0 0 1px rgba(180, 165, 145, 0.35);
+    overflow: hidden;
+  }
+
+  /* Envelope diagonal folds */
+  .envelope-body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(33deg, transparent 49.3%, rgba(180, 162, 140, 0.35) 50%, transparent 50.7%),
+      linear-gradient(-33deg, transparent 49.3%, rgba(180, 162, 140, 0.35) 50%, transparent 50.7%);
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 58%;
+    background: linear-gradient(180deg, #f8f4ec 0%, #ebe3d6 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
+  }
+
+  .envelope-wrapper.opening .envelope-flap {
+    transform: rotateX(180deg);
+  }
+
+  .wax-seal {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #c83349 0%, #9b2236 62%, #6d1322 100%);
+    box-shadow: 0 6px 14px rgba(109, 19, 34, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.45s ease, opacity 0.45s ease;
+  }
+
+  .wax-seal::after {
+    content: "♥";
+    color: rgba(255, 232, 236, 0.9);
+    font-size: 24px;
+    text-shadow: 0 1px 2px rgba(70, 8, 18, 0.6);
+  }
+
+  .envelope-wrapper.opening .wax-seal {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+  }
+
+  .open-me-label {
+    margin-top: 22px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.35rem;
+    color: var(--ink);
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+  }
+
+  .tap-hint {
+    margin-top: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.8;
+  }
+
+  /* MAIN LETTER CONTENT */
+  #main-content {
+    position: relative;
+    z-index: 10;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 36px 22px 70px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease 0.25s, transform 0.9s ease 0.25s;
+    display: none;
+  }
+
+  #main-content.visible {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Music Floating Control */
+  .music-pill {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 25;
+    background: rgba(252, 250, 247, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(155, 34, 54, 0.22);
+    border-radius: 999px;
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(45, 32, 66, 0.14);
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .music-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+  .music-bars span {
+    width: 2.5px;
+    background: var(--accent-rose);
+    border-radius: 2px;
+    animation: eq 0.9s ease-in-out infinite alternate;
+  }
+  .music-bars span:nth-child(2) { animation-delay: 0.25s; }
+  .music-bars span:nth-child(3) { animation-delay: 0.5s; }
+  .music-pill.paused .music-bars span { animation-play-state: paused; height: 4px !important; }
+
+  @keyframes eq {
+    0% { height: 3px; }
+    100% { height: 12px; }
+  }
+
+  /* Header Section */
+  .hero-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .hero-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.6rem;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .hero-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 3.2px;
+    text-transform: uppercase;
+    color: var(--accent-rose);
+  }
+
+  /* Single Childhood Polaroid Emerging */
+  .envelope-peek-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 22px 0 32px;
+  }
+
+  .polaroid-single {
+    background: #ffffff;
+    padding: 12px 12px 34px;
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    width: min(265px, 76vw);
+    transform: rotate(-2.5deg) translateY(18px);
+    opacity: 0;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, opacity 0.9s ease 0.45s;
+    position: relative;
+  }
+
+  #main-content.visible .polaroid-single {
+    transform: rotate(-2.5deg) translateY(0);
+    opacity: 1;
+  }
+
+  .polaroid-single::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+    width: 78px;
+    height: 22px;
+    background: rgba(255, 248, 232, 0.78);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  }
+
+  .polaroid-single img {
+    width: 100%;
+    aspect-ratio: 1 / 0.92;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.04);
+  }
+
+  .polaroid-caption {
+    margin-top: 10px;
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.45rem;
+    color: var(--ink-soft);
+  }
+
+  /* Video Section ("Us :") */
+  .section-block {
+    margin: 30px 0;
+  }
+
+  .section-title-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.35rem;
+    color: var(--ink);
+    margin-bottom: 10px;
+    padding-left: 6px;
+  }
+
+  .video-card {
+    background: #ffffff;
+    padding: 11px 11px 16px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .video-card video {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    background: #1d1826;
+  }
+
+  /* Lace Vintage Paper Letter */
+  .lace-letter {
+    position: relative;
+    background: var(--paper);
+    padding: 32px 24px;
+    margin: 34px 0;
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    border: 2px dashed #dfd5c7;
+    outline: 6px solid var(--paper);
+  }
+
+  .lace-letter::before {
+    content: "❦";
+    display: block;
+    text-align: center;
+    font-size: 1.3rem;
+    color: var(--accent-rose);
+    margin-bottom: 12px;
+    opacity: 0.75;
+  }
+
+  .letter-greeting {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.1rem;
+    color: var(--accent-rose);
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .letter-body p {
+    font-size: 1.15rem;
+    line-height: 1.72;
+    color: #2f273c;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+
+  .letter-sign {
+    margin-top: 18px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.95rem;
+    color: var(--accent-rose);
+    text-align: right;
+  }
+
+  /* Gallery Section ("MY FAV PICS OF YOU") */
+  .gallery-heading {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 36px 0 20px;
+  }
+
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 4px;
+  }
+
+  .polaroid-item {
+    background: #ffffff;
+    padding: 9px 9px 26px;
+    border-radius: 4px;
+    box-shadow: 0 12px 26px rgba(45, 32, 66, 0.15);
+    transition: transform 0.3s ease;
+  }
+
+  .polaroid-item:nth-child(1) { transform: rotate(-2.5deg); }
+  .polaroid-item:nth-child(2) { transform: rotate(2.2deg) translateY(8px); }
+  .polaroid-item:nth-child(3) { transform: rotate(1.8deg); }
+  .polaroid-item:nth-child(4) { transform: rotate(-2.4deg) translateY(8px); }
+  .polaroid-item:nth-child(5) { transform: rotate(-1.6deg); }
+  .polaroid-item:nth-child(6) { transform: rotate(2.6deg) translateY(6px); }
+
+  .polaroid-item:hover {
+    transform: scale(1.03) rotate(0deg);
+    z-index: 5;
+  }
+
+  .polaroid-item img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+  }
+
+  /* Read Again Button */
+  .footer-actions {
+    text-align: center;
+    margin-top: 42px;
+  }
+
+  .btn-read-again {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(53, 44, 68, 0.25);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .btn-read-again:active {
+    transform: scale(0.96);
+  }
+
+  /* Hidden YouTube Audio Player */
+  #yt-player-wrap {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    opacity: 0.01;
+    pointer-events: none;
+    bottom: 0;
+    left: 0;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Side Decorative Florals -->
+  <svg class="floral-side floral-left" viewBox="0 0 120 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="0.85">
+      <path d="M10,0 Q45,160 15,320 T20,640 T10,800" fill="none" stroke="#8f9b7e" stroke-width="2.5"/>
+      <ellipse cx="32" cy="90" rx="16" ry="8" transform="rotate(-25 32 90)" fill="#a5b293"/>
+      <ellipse cx="26" cy="240" rx="18" ry="8" transform="rotate(20 26 240)" fill="#96a484"/>
+      <ellipse cx="34" cy="430" rx="16" ry="8" transform="rotate(-20 34 430)" fill="#a5b293"/>
+      <ellipse cx="24" cy="610" rx="17" ry="8" transform="rotate(25 24 610)" fill="#96a484"/>
+      <circle cx="22" cy="140" r="18" fill="#ffffff" opacity="0.9"/>
+      <circle cx="22" cy="140" r="6" fill="#d9c3e6"/>
+      <circle cx="30" cy="310" r="21" fill="#cbbbe2"/>
+      <circle cx="30" cy="310" r="7" fill="#ffffff"/>
+      <circle cx="18" cy="500" r="19" fill="#ffffff" opacity="0.92"/>
+      <circle cx="18" cy="500" r="6" fill="#bfa8dc"/>
+      <circle cx="28" cy="690" r="20" fill="#cbbbe2"/>
+      <circle cx="28" cy="690" r="6" fill="#ffffff"/>
+    </g>
+  </svg>
+
+  <svg class="floral-side floral-right" viewBox="0 0 120 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="0.85">
+      <path d="M10,0 Q45,160 15,320 T20,640 T10,800" fill="none" stroke="#8f9b7e" stroke-width="2.5"/>
+      <ellipse cx="32" cy="120" rx="16" ry="8" transform="rotate(-25 32 120)" fill="#a5b293"/>
+      <ellipse cx="26" cy="290" rx="18" ry="8" transform="rotate(20 26 290)" fill="#96a484"/>
+      <ellipse cx="34" cy="480" rx="16" ry="8" transform="rotate(-20 34 480)" fill="#a5b293"/>
+      <ellipse cx="24" cy="660" rx="17" ry="8" transform="rotate(25 24 660)" fill="#96a484"/>
+      <circle cx="24" cy="180" r="20" fill="#cbbbe2"/>
+      <circle cx="24" cy="180" r="6" fill="#ffffff"/>
+      <circle cx="20" cy="360" r="18" fill="#ffffff" opacity="0.9"/>
+      <circle cx="20" cy="360" r="6" fill="#d9c3e6"/>
+      <circle cx="28" cy="550" r="21" fill="#cbbbe2"/>
+      <circle cx="28" cy="550" r="7" fill="#ffffff"/>
+      <circle cx="18" cy="730" r="18" fill="#ffffff" opacity="0.92"/>
+      <circle cx="18" cy="730" r="6" fill="#bfa8dc"/>
+    </g>
+  </svg>
+
+  <!-- Floating Petals -->
+  <div class="petals" id="petals"></div>
+
+  <!-- STEP 1: CLOSED ENVELOPE -->
+  <section id="envelope-screen">
+    <div class="envelope-wrapper" id="envelope" onclick="openLetter()">
+      <div class="envelope-flap"></div>
+      <div class="envelope-body"></div>
+      <div class="wax-seal"></div>
+    </div>
+    <div class="open-me-label">open me!</div>
+    <div class="tap-hint">Tap the seal to open</div>
+  </section>
+
+  <!-- Music Toggle Pill -->
+  <button class="music-pill" id="music-toggle" onclick="toggleMusic()" style="display:none;">
+    <span class="music-bars"><span></span><span></span><span></span></span>
+    <span id="music-label">Adele - Lovesong</span>
+  </button>
+
+  <!-- Optional Local MP3 Backup if user adds song.mp3 -->
+  <audio id="local-audio" preload="auto" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- YouTube Player starting at "You make me feel like I'm home again" (0:51 = 51s) -->
+  <div id="yt-player-wrap">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- STEP 2: OPENED LETTER -->
+  <main id="main-content">
+    <header class="hero-header">
+      <h1 class="hero-name">Moudyyy</h1>
+      <p class="hero-subtitle">Happy 1st Anniversary, Love</p>
+    </header>
+
+    <!-- Single Polaroid Emerging from Envelope -->
+    <div class="envelope-peek-wrap">
+      <div class="polaroid-single">
+        <img src="childhood.jpg" alt="Us" />
+        <div class="polaroid-caption">Always us ♥</div>
+      </div>
+    </div>
+
+    <!-- Video Section -->
+    <section class="section-block">
+      <h2 class="section-title-script">Us :</h2>
+      <div class="video-card">
+        <video id="us-video" controls playsinline loop muted poster="pic3.jpg">
+          <source src="us.mov" type="video/quicktime">
+          <source src="us.mov" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <!-- Lace Paper Love Letter -->
+    <article class="lace-letter">
+      <div class="letter-greeting">Happy anniversary my love</div>
+      <div class="letter-body">
+        <p>I can’t imagine my life without you and that’s why I always choose to be a better person for you.</p>
+        <p>I don’t think I’ll ever find the perfect words to describe what you mean to me, but I hope you never doubt how much you matter to me.</p>
+        <p>I love having you in my life. I love the little things about us—our conversations, our laughs, even the moments when we don’t agree on anything. I love that I get to know you more every day and that even after everything we’ve been through, you’re still the person I want to share my days with.</p>
+        <p>I know we’re not perfect and I don’t expect us to be. I just want us to keep choosing each other, to keep growing together, and to never stop making an effort. I want to be there for your good days and your bad ones, to celebrate your achievements, support you when things get difficult, and remind you that you don’t have to figure everything out alone.</p>
+        <p>I hope life gives us many more years together, more memories, more laughter, and more reasons to be grateful that we found each other.</p>
+        <p>I’m really glad it’s you, and if I had to choose all over again, I’d still choose you.</p>
+      </div>
+      <div class="letter-sign">I love you always and forever ♥</div>
+    </article>
+
+    <!-- 6 Polaroid Photos -->
+    <section class="section-block">
+      <h2 class="gallery-heading">My Fav Pics of You</h2>
+      <div class="polaroid-grid">
+        <div class="polaroid-item"><img src="pic1.jpg" alt="Memory 1" loading="lazy"></div>
+        <div class="polaroid-item"><img src="pic2.jpg" alt="Memory 2" loading="lazy"></div>
+        <div class="polaroid-item"><img src="pic3.jpg" alt="Memory 3" loading="lazy"></div>
+        <div class="polaroid-item"><img src="pic4.jpg" alt="Memory 4" loading="lazy"></div>
+        <div class="polaroid-item"><img src="pic5.jpg" alt="Memory 5" loading="lazy"></div>
+        <div class="polaroid-item"><img src="pic6.jpg" alt="Memory 6" loading="lazy"></div>
+      </div>
+    </section>
+
+    <div class="footer-actions">
+      <button class="btn-read-again" onclick="readAgain()">Read It Again</button>
+    </div>
+  </main>
+
+  <script>
+    // Generate floating petals
+    const petalsContainer = document.getElementById('petals');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (7 + Math.random() * 8) + 's';
+      p.style.animationDelay = (Math.random() * 6) + 's';
+      p.style.width = p.style.height = (7 + Math.random() * 7) + 'px';
+      petalsContainer.appendChild(p);
+    }
+
+    // Load YouTube IFrame API for Adele - Lovesong (starts at 51s: "You make me feel like I am home again")
+    let ytPlayer = null;
+    let ytReady = false;
+    let isPlaying = false;
+
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-player', {
+        height: '1',
+        width: '1',
+        videoId: 'mjF1rmSV1dM', // Adele - Lovesong
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          start: 51,
+          loop: 1,
+          playlist: 'mjF1rmSV1dM',
+          playsinline: 1
+        },
+        events: {
+          onReady: () => { ytReady = true; }
+        }
+      });
+    }
+
+    function startSong() {
+      const localAudio = document.getElementById('local-audio');
+      const toggleBtn = document.getElementById('music-toggle');
+      toggleBtn.style.display = 'flex';
+
+      // Try local song.mp3 first if user added one, otherwise YouTube embed from 0:51
+      localAudio.play().then(() => {
+        isPlaying = true;
+        toggleBtn.classList.remove('paused');
+      }).catch(() => {
+        if (ytReady && ytPlayer) {
+          ytPlayer.seekTo(51, true);
+          ytPlayer.playVideo();
+          isPlaying = true;
+          toggleBtn.classList.remove('paused');
+        }
+      });
+    }
+
+    function toggleMusic() {
+      const localAudio = document.getElementById('local-audio');
+      const toggleBtn = document.getElementById('music-toggle');
+      if (isPlaying) {
+        localAudio.pause();
+        if (ytReady && ytPlayer) ytPlayer.pauseVideo();
+        isPlaying = false;
+        toggleBtn.classList.add('paused');
+      } else {
+        if (!localAudio.paused || localAudio.readyState >= 2) {
+          localAudio.play().catch(() => {});
+        }
+        if (ytReady && ytPlayer) ytPlayer.playVideo();
+        isPlaying = true;
+        toggleBtn.classList.remove('paused');
+      }
+    }
+
+    function openLetter() {
+      const env = document.getElementById('envelope');
+      const screen = document.getElementById('envelope-screen');
+      const main = document.getElementById('main-content');
+      const vid = document.getElementById('us-video');
+
+      env.classList.add('opening');
+      startSong();
+
+      setTimeout(() => {
+        screen.classList.add('opened');
+        main.style.display = 'block';
+        requestAnimationFrame(() => {
+          main.classList.add('visible');
+        });
+        if (vid) {
+          vid.play().catch(() => {});
+        }
+      }, 650);
+    }
+
+    function readAgain() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const main = document.getElementById('main-content');
+      const screen = document.getElementById('envelope-screen');
+      const env = document.getElementById('envelope');
+
+      setTimeout(() => {
+        main.classList.remove('visible');
+        setTimeout(() => {
+          main.style.display = 'none';
+          env.classList.remove('opening');
+          screen.classList.remove('opened');
+        }, 400);
+      }, 350);
+    }
+  </script>
+</body>
+</html>
